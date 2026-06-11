@@ -793,6 +793,53 @@ a:hover {
   text-align: center;
 }
 
+.article-section {
+  padding-top: 40px;
+  padding-bottom: 64px;
+}
+
+.article-meta {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.article-body {
+  padding: 1.75rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+  color: var(--text-muted);
+  line-height: 1.85;
+}
+
+.article-body h2,
+.article-body h3,
+.article-body h4 {
+  color: var(--text);
+  margin: 1.5em 0 0.75em;
+}
+
+.article-body p {
+  margin: 0 0 1em;
+}
+
+.article-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.article-body a {
+  color: var(--accent);
+}
+
+.article-error {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .voices-grid {
   display: grid;
   gap: 20px;

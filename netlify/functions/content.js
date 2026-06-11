@@ -10,14 +10,21 @@ exports.handler = async function handler(event) {
       });
     }
 
-    const type = event.queryStringParameters && event.queryStringParameters.type;
+    const params = event.queryStringParameters || {};
+    const type = params.type;
+    const id = params.id;
+
     if (!ALLOWED_TYPES.has(type)) {
       return json(400, { error: "Invalid type. Use 'news' or 'blog'." });
     }
 
-    const url = new URL(`https://${MICROCMS_SERVICE_DOMAIN}.microcms.io/api/v1/${type}`);
-    url.searchParams.set("limit", "10");
-    url.searchParams.set("orders", "-publishedAt");
+    const baseUrl = `https://${MICROCMS_SERVICE_DOMAIN}.microcms.io/api/v1/${type}`;
+    const url = id ? `${baseUrl}/${encodeURIComponent(id)}` : new URL(baseUrl);
+
+    if (!id) {
+      url.searchParams.set("limit", "10");
+      url.searchParams.set("orders", "-publishedAt");
+    }
 
     const res = await fetch(url.toString(), {
       headers: {
@@ -31,6 +38,11 @@ exports.handler = async function handler(event) {
     }
 
     const data = await res.json();
+
+    if (id) {
+      return json(200, { content: data });
+    }
+
     return json(200, {
       contents: Array.isArray(data.contents) ? data.contents : [],
     });

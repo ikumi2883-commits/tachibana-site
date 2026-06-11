@@ -14,17 +14,24 @@
     return item.publishedAt || item.createdAt || item.updatedAt || "";
   }
 
-  function resolveUrl(item) {
+  function resolveUrl(item, kind) {
     if (item.externalUrl) return item.externalUrl;
     if (item.url) return item.url;
-    if (item.slug) return "#" + item.slug;
-    return "#";
+    if (item.id) {
+      return (
+        "article.html?type=" +
+        encodeURIComponent(kind) +
+        "&id=" +
+        encodeURIComponent(item.id)
+      );
+    }
+    return null;
   }
 
-  function createItem(item) {
+  function createItem(item, kind) {
     var publishedAt = pickPublishedAt(item);
     var title = item.title || "タイトル未設定";
-    var href = resolveUrl(item);
+    var href = resolveUrl(item, kind);
 
     var li = document.createElement("li");
     var time = document.createElement("time");
@@ -36,10 +43,14 @@
     }
 
     var span = document.createElement("span");
-    var link = document.createElement("a");
-    link.href = href;
-    link.textContent = title;
-    span.appendChild(link);
+    if (href) {
+      var link = document.createElement("a");
+      link.href = href;
+      link.textContent = title;
+      span.appendChild(link);
+    } else {
+      span.textContent = title;
+    }
 
     li.appendChild(time);
     li.appendChild(span);
@@ -60,7 +71,7 @@
     }
 
     items.slice(0, LIST_LIMIT).forEach(function (item) {
-      list.appendChild(createItem(item));
+      list.appendChild(createItem(item, kind));
     });
   }
 
